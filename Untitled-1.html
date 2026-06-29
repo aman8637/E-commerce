@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOOM — Curated Modern Living</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ── TOKENS ────────────────────────────────────────────────── */
+    :root {
+      --charcoal:    #1A1A1A;
+      --off-white:   #F8F5F0;
+      --rose:        #C8847A;
+      --sage:        #8FAF8F;
+      --gold:        #C4A35A;
+      --mid-gray:    #6B6B6B;
+      --light-gray:  #E8E4DE;
+      --white:       #FFFFFF;
+
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'Inter', system-ui, sans-serif;
+
+      --radius-sm: 4px;
+      --radius-md: 12px;
+      --radius-lg: 24px;
+      --transition: 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    /* ── RESET ─────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--off-white);
+      color: var(--charcoal);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: var(--font-body); cursor: pointer; border: none; background: none; }
+    ul { list-style: none; }
+
+    /* ── ANNOUNCEMENT BAR ──────────────────────────────────────── */
+    .announce-bar {
+      background: var(--charcoal);
+      color: var(--off-white);
+      text-align: center;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 10px 20px;
+    }
+
+    /* ── NAV ───────────────────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(248, 245, 240, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--light-gray);
+    }
+    .nav-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 32px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--charcoal);
+      flex-shrink: 0;
+    }
+    .nav-logo span { color: var(--rose); }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      flex: 1;
+    }
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--mid-gray);
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--charcoal); }
+
+    .nav-search {
+      flex: 1;
+      max-width: 300px;
+      position: relative;
+    }
+    .nav-search input {
+      width: 100%;
+      padding: 9px 16px 9px 40px;
+      border: 1.5px solid var(--light-gray);
+      border-radius: 50px;
+      background: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      color: var(--charcoal);
+      transition: border-color var(--transition);
+      outline: none;
+    }
+    .nav-search input:focus { border-color: var(--rose); }
+    .nav-search input::placeholder { color: #aaa; }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--mid-gray);
+      pointer-events: none;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .nav-icon-btn {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: var(--charcoal);
+      transition: background var(--transition), color var(--transition);
+      position: relative;
+    }
+    .nav-icon-btn:hover { background: var(--light-gray); }
+    .cart-badge {
+      position: absolute;
+      top: 4px; right: 4px;
+      width: 16px; height: 16px;
+      background: var(--rose);
+      color: var(--white);
+      font-size: 0.62rem;
+      font-weight: 600;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hamburger { display: none; }
+
+    /* ── HERO ───────────────────────────────────────────────────── */
+    .hero {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 72px 32px 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 64px;
+      min-height: 88vh;
+    }
+    .hero-text {}
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 24px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1.5px;
+      background: var(--rose);
+    }
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 5vw, 4.8rem);
+      line-height: 1.08;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 28px;
+    }
+    .hero-headline em {
+      font-style: italic;
+      color: var(--rose);
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--mid-gray);
+      line-height: 1.75;
+      max-width: 440px;
+      margin-bottom: 40px;
+    }
+    .hero-cta-row {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      padding: 14px 32px;
+      background: var(--charcoal);
+      color: var(--off-white);
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .btn-primary:hover { background: var(--rose); transform: translateY(-2px); }
+    .btn-secondary {
+      padding: 14px 32px;
+      border: 1.5px solid var(--charcoal);
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: all var(--transition);
+    }
+    .btn-secondary:hover { border-color: var(--rose); color: var(--rose); transform: translateY(-2px); }
+
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 56px;
+      padding-top: 32px;
+      border-top: 1px solid var(--light-gray);
+    }
+    .stat-item {}
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--mid-gray);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 4px;
+    }
+
+    /* Hero image collage — the signature element */
+    .hero-collage {
+      position: relative;
+      height: 580px;
+    }
+    .collage-card {
+      position: absolute;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .collage-card:hover {
+      transform: rotate(0deg) scale(1.03) !important;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.18);
+      z-index: 10;
+    }
+    .collage-card img { width: 100%; height: 100%; object-fit: cover; }
+
+    .card-a {
+      width: 280px; height: 370px;
+      top: 0; left: 20px;
+      transform: rotate(-3deg);
+    }
+    .card-b {
+      width: 220px; height: 290px;
+      top: 60px; right: 0;
+      transform: rotate(2.5deg);
+    }
+    .card-c {
+      width: 200px; height: 240px;
+      bottom: 0; left: 60px;
+      transform: rotate(1.5deg);
+    }
+    .card-badge {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      background: rgba(26,26,26,0.82);
+      backdrop-filter: blur(8px);
+      color: var(--off-white);
+      padding: 8px 14px;
+      border-radius: 50px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+    .card-badge-rose { background: var(--rose); color: var(--white); }
+
+    /* Floating tag */
+    .floating-tag {
+      position: absolute;
+      top: 200px;
+      right: 60px;
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.10);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 5;
+    }
+    .floating-tag-icon {
+      width: 36px; height: 36px;
+      background: var(--sage);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+    .floating-tag-text { font-size: 0.78rem; line-height: 1.4; }
+    .floating-tag-text strong { display: block; font-weight: 600; color: var(--charcoal); }
+    .floating-tag-text span { color: var(--mid-gray); }
+
+    /* ── MARQUEE BAND ───────────────────────────────────────────── */
+    .marquee-band {
+      background: var(--charcoal);
+      color: var(--off-white);
+      padding: 16px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .marquee-track {
+      display: inline-flex;
+      gap: 0;
+      animation: marquee 22s linear infinite;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 24px;
+      padding: 0 24px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+    }
+    .marquee-dot {
+      width: 5px; height: 5px;
+      background: var(--rose);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ── SECTION HEADER ─────────────────────────────────────────── */
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 40px;
+    }
+    .section-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .section-link {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      display: flex; align-items: center; gap: 8px;
+      border-bottom: 1.5px solid var(--charcoal);
+      padding-bottom: 2px;
+      transition: color var(--transition), border-color var(--transition);
+      white-space: nowrap;
+    }
+    .section-link:hover { color: var(--rose); border-color: var(--rose); }
+
+    /* ── FEATURED PRODUCTS ──────────────────────────────────────── */
+    .featured { max-width: 1320px; margin: 0 auto; padding: 80px 32px; }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .product-card {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--white);
+      transition: transform var(--transition), box-shadow var(--transition);
+      cursor: pointer;
+    }
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.11);
+    }
+    .product-img-wrap {
+      position: relative;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      background: var(--light-gray);
+    }
+    .product-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.07);
+    }
+    .product-tag {
+      position: absolute;
+      top: 14px; left: 14px;
+      background: var(--rose);
+      color: var(--white);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 50px;
+    }
+    .product-tag.new { background: var(--sage); color: var(--charcoal); }
+    .product-tag.sale { background: var(--gold); color: var(--white); }
+    .product-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 16px;
+      display: flex;
+      gap: 8px;
+      transform: translateY(100%);
+      transition: transform var(--transition);
+    }
+    .product-card:hover .product-overlay { transform: translateY(0); }
+    .overlay-btn {
+      flex: 1;
+      padding: 10px;
+      background: var(--charcoal);
+      color: var(--off-white);
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-align: center;
+      transition: background var(--transition);
+    }
+    .overlay-btn:hover { background: var(--rose); }
+    .overlay-btn.wish {
+      flex: 0 0 40px;
+      background: rgba(248,245,240,0.9);
+      color: var(--charcoal);
+    }
+    .overlay-btn.wish:hover { background: var(--off-white); color: var(--rose); }
+
+    .product-info { padding: 16px; }
+    .product-brand {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: var(--mid-gray);
+      margin-bottom: 4px;
+    }
+    .product-name {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .product-price-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .product-price {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--charcoal);
+    }
+    .product-price-old {
+      font-size: 0.88rem;
+      color: #aaa;
+      text-decoration: line-through;
+    }
+    .product-stars {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.75rem;
+      color: var(--gold);
+    }
+    .product-stars span { color: var(--mid-gray); margin-left: 4px; }
+
+    /* Swatches */
+    .product-swatches {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .swatch {
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+    .swatch:hover, .swatch.active {
+      transform: scale(1.25);
+      border-color: var(--charcoal);
+    }
+
+    /* Featured large card */
+    .product-grid .product-card.featured-card {
+      grid-row: span 1;
+    }
+
+    /* ── CATEGORIES ─────────────────────────────────────────────── */
+    .categories {
+      background: var(--charcoal);
+      padding: 80px 32px;
+    }
+    .categories-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+    .categories .section-title { color: var(--off-white); }
+    .categories .section-eyebrow { color: var(--sage); }
+    .categories .section-link { color: var(--off-white); border-color: var(--off-white); }
+    .categories .section-link:hover { color: var(--sage); border-color: var(--sage); }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 240px 240px;
+      gap: 16px;
+    }
+    .cat-card {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+    .cat-card:nth-child(1) { grid-row: span 2; }
+    .cat-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .cat-card:hover img { transform: scale(1.06); }
+    .cat-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(26,26,26,0.75) 0%, transparent 50%);
+      display: flex;
+      align-items: flex-end;
+      padding: 24px;
+      transition: background var(--transition);
+    }
+    .cat-card:hover .cat-overlay {
+      background: linear-gradient(to top, rgba(200,132,122,0.7) 0%, transparent 55%);
+    }
+    .cat-label {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.2;
+    }
+    .cat-label small {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.75;
+      margin-top: 4px;
+    }
+    .cat-arrow {
+      margin-left: auto;
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white);
+      transition: background var(--transition), transform var(--transition);
+    }
+    .cat-card:hover .cat-arrow {
+      background: var(--rose);
+      transform: translate(2px, -2px);
+    }
+
+    /* ── TRENDING / HORIZONTAL SCROLL ───────────────────────────── */
+    .trending { max-width: 1320px; margin: 0 auto; padding: 80px 32px; }
+    .scroll-track {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      padding-bottom: 16px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--light-gray) transparent;
+      cursor: grab;
+    }
+    .scroll-track:active { cursor: grabbing; }
+    .scroll-track::-webkit-scrollbar { height: 4px; }
+    .scroll-track::-webkit-scrollbar-track { background: transparent; }
+    .scroll-track::-webkit-scrollbar-thumb { background: var(--light-gray); border-radius: 4px; }
+
+    .trend-card {
+      flex: 0 0 200px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--white);
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .trend-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.09);
+    }
+    .trend-img {
+      aspect-ratio: 1;
+      overflow: hidden;
+      background: var(--light-gray);
+    }
+    .trend-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .trend-card:hover .trend-img img { transform: scale(1.08); }
+    .trend-info { padding: 12px 14px; }
+    .trend-name {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .trend-price { font-size: 0.85rem; font-weight: 700; color: var(--rose); }
+
+    /* ── PROMO BANNER ───────────────────────────────────────────── */
+    .promo-banner {
+      max-width: 1320px;
+      margin: 0 auto 0;
+      padding: 0 32px 80px;
+    }
+    .promo-inner {
+      background: linear-gradient(135deg, var(--charcoal) 0%, #2E2225 100%);
+      border-radius: var(--radius-lg);
+      padding: 56px 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .promo-inner::before {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(200,132,122,0.25) 0%, transparent 70%);
+      top: -100px; right: -100px;
+      pointer-events: none;
+    }
+    .promo-text {}
+    .promo-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 14px;
+    }
+    .promo-headline {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 3rem);
+      font-weight: 700;
+      color: var(--off-white);
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+    .promo-headline em { font-style: italic; color: var(--rose); }
+    .promo-sub {
+      color: rgba(248,245,240,0.6);
+      font-size: 0.95rem;
+      max-width: 360px;
+    }
+    .promo-code-box {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .promo-code {
+      background: rgba(255,255,255,0.08);
+      border: 1.5px dashed rgba(255,255,255,0.25);
+      color: var(--off-white);
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+    .promo-cta {
+      padding: 14px 32px;
+      background: var(--rose);
+      color: var(--white);
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .promo-cta:hover { background: #b87068; transform: translateY(-2px); }
+    .promo-image {
+      flex-shrink: 0;
+      width: 260px;
+    }
+    .promo-image img {
+      border-radius: var(--radius-md);
+      width: 100%;
+    }
+
+    /* ── NEWSLETTER ─────────────────────────────────────────────── */
+    .newsletter {
+      background: var(--light-gray);
+      padding: 72px 32px;
+      text-align: center;
+    }
+    .newsletter-inner { max-width: 520px; margin: 0 auto; }
+    .newsletter .section-eyebrow { justify-content: center; display: flex; }
+    .newsletter-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 700;
+      margin-bottom: 12px;
+      line-height: 1.15;
+    }
+    .newsletter-sub {
+      color: var(--mid-gray);
+      font-size: 0.95rem;
+      margin-bottom: 32px;
+    }
+    .newsletter-form {
+      display: flex;
+      gap: 0;
+      border-radius: 50px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.09);
+      background: var(--white);
+    }
+    .newsletter-form input {
+      flex: 1;
+      padding: 14px 24px;
+      border: none;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--charcoal);
+      background: transparent;
+      outline: none;
+    }
+    .newsletter-form input::placeholder { color: #aaa; }
+    .newsletter-form button {
+      padding: 14px 28px;
+      background: var(--charcoal);
+      color: var(--off-white);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: background var(--transition);
+    }
+    .newsletter-form button:hover { background: var(--rose); }
+    .newsletter-note {
+      font-size: 0.75rem;
+      color: #aaa;
+      margin-top: 14px;
+    }
+
+    /* ── FOOTER ─────────────────────────────────────────────────── */
+    footer {
+      background: var(--charcoal);
+      color: var(--off-white);
+      padding: 64px 32px 32px;
+    }
+    .footer-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .footer-brand .nav-logo { font-size: 1.5rem; margin-bottom: 16px; }
+    .footer-brand p {
+      font-size: 0.88rem;
+      color: rgba(248,245,240,0.55);
+      line-height: 1.75;
+      max-width: 280px;
+      margin-bottom: 24px;
+    }
+    .social-links {
+      display: flex;
+      gap: 12px;
+    }
+    .social-btn {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.15);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(248,245,240,0.7);
+      font-size: 0.9rem;
+      transition: all var(--transition);
+    }
+    .social-btn:hover {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+    .footer-col h4 {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(248,245,240,0.5);
+      margin-bottom: 20px;
+    }
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+    .footer-col ul li a {
+      font-size: 0.9rem;
+      color: rgba(248,245,240,0.75);
+      transition: color var(--transition);
+    }
+    .footer-col ul li a:hover { color: var(--rose); }
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      color: rgba(248,245,240,0.7);
+    }
+    .footer-contact-item svg { flex-shrink: 0; margin-top: 3px; color: var(--rose); }
+
+    .footer-bottom {
+      max-width: 1320px;
+      margin: 32px auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: rgba(248,245,240,0.4);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-bottom a { color: rgba(248,245,240,0.55); transition: color var(--transition); }
+    .footer-bottom a:hover { color: var(--rose); }
+    .payment-icons { display: flex; gap: 8px; align-items: center; }
+    .pay-icon {
+      background: rgba(255,255,255,0.08);
+      border-radius: 4px;
+      padding: 4px 8px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: rgba(248,245,240,0.6);
+    }
+
+    /* ── MODAL ──────────────────────────────────────────────────── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      max-width: 760px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      box-shadow: 0 40px 120px rgba(0,0,0,0.2);
+      animation: modalIn 0.35s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.92) translateY(20px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-img { background: var(--light-gray); }
+    .modal-img img { width: 100%; height: 100%; object-fit: cover; }
+    .modal-body { padding: 36px; display: flex; flex-direction: column; gap: 14px; }
+    .modal-tag {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--rose);
+    }
+    .modal-name {
+      font-family: var(--font-display);
+      font-size: 1.6rem; font-weight: 700; line-height: 1.2;
+    }
+    .modal-price { font-size: 1.4rem; font-weight: 700; color: var(--charcoal); }
+    .modal-price .old { font-size: 1rem; color: #aaa; text-decoration: line-through; margin-left: 8px; font-weight: 400; }
+    .modal-desc { font-size: 0.88rem; color: var(--mid-gray); line-height: 1.7; }
+    .modal-size-label {
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--mid-gray);
+    }
+    .modal-sizes { display: flex; gap: 8px; }
+    .size-btn {
+      width: 40px; height: 40px;
+      border: 1.5px solid var(--light-gray);
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem; font-weight: 500;
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+    .size-btn:hover, .size-btn.active {
+      border-color: var(--charcoal);
+      background: var(--charcoal);
+      color: var(--white);
+    }
+    .modal-add {
+      padding: 14px;
+      background: var(--charcoal);
+      color: var(--white);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: background var(--transition);
+      margin-top: auto;
+    }
+    .modal-add:hover { background: var(--rose); }
+    .modal-close {
+      position: absolute;
+      top: 16px; right: 16px;
+      width: 36px; height: 36px;
+      background: var(--charcoal);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .modal { position: relative; }
+
+    /* ── CART DRAWER ─────────────────────────────────────────────── */
+    .cart-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      z-index: 999;
+    }
+    .cart-overlay.open { display: block; }
+    .cart-drawer {
+      position: fixed;
+      top: 0; right: -420px;
+      width: 380px;
+      max-width: 100vw;
+      height: 100vh;
+      background: var(--white);
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -8px 0 48px rgba(0,0,0,0.12);
+      transition: right 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .cart-drawer.open { right: 0; }
+    .cart-header {
+      padding: 24px;
+      border-bottom: 1px solid var(--light-gray);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .cart-header h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+    .cart-close-btn {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--light-gray);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: background var(--transition);
+    }
+    .cart-close-btn:hover { background: var(--charcoal); color: var(--white); }
+    .cart-items { flex: 1; overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+    .cart-item {
+      display: flex; gap: 14px; align-items: center;
+      background: var(--off-white);
+      padding: 14px;
+      border-radius: var(--radius-sm);
+    }
+    .cart-item-img {
+      width: 60px; height: 72px;
+      border-radius: 6px;
+      object-fit: cover;
+      background: var(--light-gray);
+      flex-shrink: 0;
+    }
+    .cart-item-info { flex: 1; }
+    .cart-item-name {
+      font-family: var(--font-display);
+      font-size: 0.9rem; font-weight: 600; margin-bottom: 4px;
+    }
+    .cart-item-size { font-size: 0.75rem; color: var(--mid-gray); margin-bottom: 6px; }
+    .cart-item-price { font-size: 0.9rem; font-weight: 700; color: var(--rose); }
+    .cart-remove { font-size: 1.1rem; color: #ccc; cursor: pointer; transition: color var(--transition); }
+    .cart-remove:hover { color: var(--rose); }
+    .cart-footer {
+      padding: 24px;
+      border-top: 1px solid var(--light-gray);
+    }
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .cart-total span { font-size: 0.88rem; color: var(--mid-gray); }
+    .cart-total strong { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; }
+    .checkout-btn {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      background: var(--charcoal);
+      color: var(--white);
+      border-radius: 50px;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: background var(--transition);
+    }
+    .checkout-btn:hover { background: var(--rose); }
+    .cart-empty {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: var(--mid-gray);
+      font-size: 0.95rem;
+      padding: 32px;
+      text-align: center;
+    }
+    .cart-empty-icon { font-size: 3rem; }
+
+    /* ── BACK TO TOP ─────────────────────────────────────────────── */
+    .back-top {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 44px; height: 44px;
+      background: var(--charcoal);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition), background var(--transition), transform var(--transition);
+      z-index: 90;
+      font-size: 1.1rem;
+    }
+    .back-top.show { opacity: 1; pointer-events: all; }
+    .back-top:hover { background: var(--rose); transform: translateY(-3px); }
+
+    /* ── RESPONSIVE ─────────────────────────────────────────────── */
+    @media (max-width: 1100px) {
+      .product-grid { grid-template-columns: repeat(3, 1fr); }
+      .hero { gap: 40px; }
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding-top: 48px;
+        text-align: center;
+      }
+      .hero-sub { margin: 0 auto 40px; }
+      .hero-cta-row { justify-content: center; }
+      .hero-stats { justify-content: center; }
+      .hero-collage { display: none; }
+      .product-grid { grid-template-columns: repeat(2, 1fr); }
+      .cat-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .cat-card:nth-child(1) { grid-row: span 1; grid-column: span 2; height: 220px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .promo-inner { flex-direction: column; text-align: center; }
+      .promo-image { display: none; }
+    }
+    @media (max-width: 600px) {
+      .nav-inner { padding: 0 16px; }
+      .hero, .featured, .trending, .promo-banner { padding-left: 16px; padding-right: 16px; }
+      .product-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .cat-grid { grid-template-columns: 1fr; }
+      .cat-card:nth-child(1) { grid-column: span 1; }
+      .footer-inner { grid-template-columns: 1fr; gap: 24px; }
+      .modal { grid-template-columns: 1fr; }
+      .modal-img { height: 240px; }
+      .promo-inner { padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announce-bar">
+    ✦ Free shipping on orders over ₹2,999 &nbsp;·&nbsp; Use code <strong>LOOM10</strong> for 10% off ✦
+  </div>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">LO<span>O</span>M</a>
+      <ul class="nav-links">
+        <li><a href="#">New In</a></li>
+        <li><a href="#">Women</a></li>
+        <li><a href="#">Men</a></li>
+        <li><a href="#">Accessories</a></li>
+        <li><a href="#">Sale</a></li>
+      </ul>
+      <div class="nav-search">
+        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" placeholder="Search styles, brands…" id="searchInput" />
+      </div>
+      <div class="nav-actions">
+        <button class="nav-icon-btn" title="Wishlist">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+        </button>
+        <button class="nav-icon-btn" title="Account">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        </button>
+        <button class="nav-icon-btn" title="Cart" id="cartBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+        <button class="nav-icon-btn hamburger" title="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-text">
+      <div class="hero-eyebrow">Summer Collection 2025</div>
+      <h1 class="hero-headline">Style that <em>speaks</em> before you do</h1>
+      <p class="hero-sub">Discover curated fashion for the modern individual — where craft meets consciousness, and every piece tells a story worth wearing.</p>
+      <div class="hero-cta-row">
+        <a href="#featured" class="btn-primary">Shop Now</a>
+        <a href="#categories" class="btn-secondary">Explore Categories</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">12K+</div>
+          <div class="stat-label">Happy Customers</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">800+</div>
+          <div class="stat-label">Curated Styles</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">4.9★</div>
+          <div class="stat-label">Avg. Rating</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-collage">
+      <div class="collage-card card-a">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1NjAiIGhlaWdodD0iNzQwIiB2aWV3Qm94PSIwIDAgNTYwIDc0MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0M4ODQ3QSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNFOEE4OUUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI1NjAiIGhlaWdodD0iNzQwIiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NCUiIGZvbnQtc2l6ZT0iMTQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiPvCfkZc8L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2OCUiIGZvbnQtc2l6ZT0iNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmaWxsPSJ3aGl0ZSIgZm9udC13ZWlnaHQ9ImJvbGQiIG9wYWNpdHk9IjAuOSI+U3VtbWVyIERyZXNzPC90ZXh0Pgo8L3N2Zz4=" alt="Summer dress" />
+        <div class="card-badge">New Arrival</div>
+      </div>
+      <div class="collage-card card-b">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NDAiIGhlaWdodD0iNTgwIiB2aWV3Qm94PSIwIDAgNDQwIDU4MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzZCNkI2QiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM4RkFGOEYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI0NDAiIGhlaWdodD0iNTgwIiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NCUiIGZvbnQtc2l6ZT0iMTEwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiPvCfkZQ8L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2OCUiIGZvbnQtc2l6ZT0iMzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmaWxsPSJ3aGl0ZSIgZm9udC13ZWlnaHQ9ImJvbGQiIG9wYWNpdHk9IjAuOSI+TWVuJ3MgQ2FzdWFsPC90ZXh0Pgo8L3N2Zz4=" alt="Men's casual" />
+        <div class="card-badge card-badge-rose">−30%</div>
+      </div>
+      <div class="collage-card card-c">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDgwIiB2aWV3Qm94PSIwIDAgNDAwIDQ4MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0M0QTM1QSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNENEIzNkEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iNDgwIiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NCUiIGZvbnQtc2l6ZT0iMTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiPvCfkZw8L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2OCUiIGZvbnQtc2l6ZT0iMzMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmaWxsPSJ3aGl0ZSIgZm9udC13ZWlnaHQ9ImJvbGQiIG9wYWNpdHk9IjAuOSI+QWNjZXNzb3JpZXM8L3RleHQ+Cjwvc3ZnPg==" alt="Accessories" />
+        <div class="card-badge">Trending</div>
+      </div>
+      <div class="floating-tag">
+        <div class="floating-tag-icon">🌿</div>
+        <div class="floating-tag-text">
+          <strong>Eco-Conscious</strong>
+          <span>Sustainable fabrics</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee-band">
+    <div class="marquee-track" id="marqueeTrack">
+      <div class="marquee-item"><span class="marquee-dot"></span> Summer 2025 Collection</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> Free Returns Within 30 Days</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> Sustainable Fashion Forward</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> New Arrivals Every Week</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> Express Delivery Available</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> Members Get 15% Off Always</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> Summer 2025 Collection</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> Free Returns Within 30 Days</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> Sustainable Fashion Forward</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> New Arrivals Every Week</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> Express Delivery Available</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> Members Get 15% Off Always</div>
+    </div>
+  </div>
+
+  <!-- Featured Products -->
+  <section class="featured" id="featured">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">Handpicked for You</div>
+        <h2 class="section-title">Featured Products</h2>
+      </div>
+      <a href="#" class="section-link">View All
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+
+  <!-- Categories -->
+  <section class="categories" id="categories">
+    <div class="categories-inner">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">Shop by Category</div>
+          <h2 class="section-title" style="color:var(--off-white)">Find Your<br>Signature Style</h2>
+        </div>
+        <a href="#" class="section-link">All Categories
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+      <div class="cat-grid">
+        <div class="cat-card">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iOTYwIiB2aWV3Qm94PSIwIDAgODAwIDk2MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0M4ODQ3QSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNENDk4OEUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iOTYwIiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NCUiIGZvbnQtc2l6ZT0iMjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiPvCfkZc8L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2OCUiIGZvbnQtc2l6ZT0iNjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmaWxsPSJ3aGl0ZSIgZm9udC13ZWlnaHQ9ImJvbGQiIG9wYWNpdHk9IjAuOSI+V29tZW4ncyBGYXNoaW9uPC90ZXh0Pgo8L3N2Zz4=" alt="Women's Fashion" />
+          <div class="cat-overlay">
+            <div class="cat-label">Women's Fashion<small>320+ Styles</small></div>
+            <div class="cat-arrow">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="cat-card">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MDAiIGhlaWdodD0iNDgwIiB2aWV3Qm94PSIwIDAgNTAwIDQ4MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzNBM0E0QSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM1QTVBNkEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI1MDAiIGhlaWdodD0iNDgwIiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NCUiIGZvbnQtc2l6ZT0iMTIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiPvCfp6U8L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2OCUiIGZvbnQtc2l6ZT0iNDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmaWxsPSJ3aGl0ZSIgZm9udC13ZWlnaHQ9ImJvbGQiIG9wYWNpdHk9IjAuOSI+TWVuJ3MgV2VhcjwvdGV4dD4KPC9zdmc+" alt="Men's Wear" />
+          <div class="cat-overlay">
+            <div class="cat-label">Men's Wear<small>210+ Styles</small></div>
+            <div class="cat-arrow">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="cat-card">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MDAiIGhlaWdodD0iNDgwIiB2aWV3Qm94PSIwIDAgNTAwIDQ4MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0M0QTM1QSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNENEIzNkEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI1MDAiIGhlaWdodD0iNDgwIiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NCUiIGZvbnQtc2l6ZT0iMTIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiPvCfkZw8L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2OCUiIGZvbnQtc2l6ZT0iNDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmaWxsPSJ3aGl0ZSIgZm9udC13ZWlnaHQ9ImJvbGQiIG9wYWNpdHk9IjAuOSI+QWNjZXNzb3JpZXM8L3RleHQ+Cjwvc3ZnPg==" alt="Accessories" />
+          <div class="cat-overlay">
+            <div class="cat-label">Accessories<small>150+ Items</small></div>
+            <div class="cat-arrow">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="cat-card">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MDAiIGhlaWdodD0iNDgwIiB2aWV3Qm94PSIwIDAgNTAwIDQ4MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzhGQUY4RiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM5RkJGOUYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI1MDAiIGhlaWdodD0iNDgwIiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NCUiIGZvbnQtc2l6ZT0iMTIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiPvCfkaA8L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2OCUiIGZvbnQtc2l6ZT0iNDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmaWxsPSJ3aGl0ZSIgZm9udC13ZWlnaHQ9ImJvbGQiIG9wYWNpdHk9IjAuOSI+Rm9vdHdlYXI8L3RleHQ+Cjwvc3ZnPg==" alt="Footwear" />
+          <div class="cat-overlay">
+            <div class="cat-label">Footwear<small>120+ Pairs</small></div>
+            <div class="cat-arrow">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trending Now Horizontal Scroll -->
+  <section class="trending" id="trending">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">What's Hot Right Now</div>
+        <h2 class="section-title">Trending Now</h2>
+      </div>
+      <a href="#" class="section-link">See All
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+    <div class="scroll-track" id="trendingTrack"></div>
+  </section>
+
+  <!-- Promo Banner -->
+  <div class="promo-banner">
+    <div class="promo-inner">
+      <div class="promo-text">
+        <div class="promo-eyebrow">☀ Limited Time Offer</div>
+        <h2 class="promo-headline">Summer Sale<br><em>Up to 40% Off</em></h2>
+        <p class="promo-sub">Our biggest sale of the season is here. Use the code below at checkout to unlock exclusive discounts on 500+ styles.</p>
+        <div class="promo-code-box">
+          <div class="promo-code">SUMMER40</div>
+          <button class="promo-cta" onclick="copyCode(this)">Copy Code</button>
+        </div>
+      </div>
+      <div class="promo-image">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MjAiIGhlaWdodD0iNDIwIiB2aWV3Qm94PSIwIDAgNTIwIDQyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0M4ODQ3QSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNFOEE4OUUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI1MjAiIGhlaWdodD0iNDIwIiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NCUiIGZvbnQtc2l6ZT0iMTA1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiPvCfjLg8L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2OCUiIGZvbnQtc2l6ZT0iMzUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmaWxsPSJ3aGl0ZSIgZm9udC13ZWlnaHQ9ImJvbGQiIG9wYWNpdHk9IjAuOSI+U3VtbWVyIFNhbGU8L3RleHQ+Cjwvc3ZnPg==" alt="Summer Sale" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Newsletter -->
+  <section class="newsletter">
+    <div class="newsletter-inner">
+      <div class="section-eyebrow">Stay in the Loop</div>
+      <h2 class="newsletter-title">Get Early Access &amp; Exclusive Drops</h2>
+      <p class="newsletter-sub">Join 50,000+ style-conscious subscribers. Unsubscribe anytime.</p>
+      <div class="newsletter-form">
+        <input type="email" placeholder="Your email address" id="emailInput" />
+        <button onclick="subscribeEmail()">Subscribe</button>
+      </div>
+      <p class="newsletter-note">No spam, ever. Just curated style inspiration and first-look access.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="nav-logo">LO<span style="color:var(--rose)">O</span>M</div>
+        <p>We believe great style shouldn't cost the earth — literally. Every piece in our collection is sourced from responsible makers who care as much about people and the planet as they do about craft.</p>
+        <div class="social-links">
+          <a href="#" class="social-btn" title="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="3"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#" class="social-btn" title="Twitter/X">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="#" class="social-btn" title="Pinterest">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.03-2.83.18-.76 1.22-5.17 1.22-5.17s-.31-.63-.31-1.56c0-1.46.85-2.55 1.9-2.55.9 0 1.33.67 1.33 1.48 0 .9-.58 2.26-.87 3.52-.25 1.05.52 1.9 1.54 1.9 1.85 0 3.1-2.36 3.1-5.15 0-2.13-1.43-3.62-3.47-3.62-2.36 0-3.75 1.77-3.75 3.6 0 .71.27 1.47.61 1.89.07.08.08.15.06.23-.06.26-.2.83-.23.94-.04.15-.13.18-.3.11-1.12-.52-1.82-2.17-1.82-3.49 0-2.84 2.07-5.45 5.96-5.45 3.13 0 5.56 2.23 5.56 5.21 0 3.11-1.96 5.61-4.67 5.61-.91 0-1.77-.47-2.06-1.03l-.56 2.09c-.2.78-.75 1.76-1.12 2.35.84.26 1.73.4 2.66.4 5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+          </a>
+          <a href="#" class="social-btn" title="YouTube">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">Women's Clothing</a></li>
+          <li><a href="#">Men's Clothing</a></li>
+          <li><a href="#">Accessories</a></li>
+          <li><a href="#">Footwear</a></li>
+          <li><a href="#">Sale</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Shipping & Returns</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span><strong style="color:var(--off-white)">Aman Singh</strong><br/>Developer &amp; Designer</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.77a16 16 0 0 0 6.29 6.29l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <a href="tel:8235653037" style="color:inherit">+91 82356 53037</a>
+        </div>
+        <div class="footer-contact-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a href="mailto:amankumart8673@gmail.com" style="color:inherit">amankumart8673@gmail.com</a>
+        </div>
+        <div class="footer-contact-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Kolkata, West Bengal, India</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2025 LOOM. Designed &amp; Developed by <strong style="color:rgba(248,245,240,0.7)">Aman Singh</strong></span>
+      <div style="display:flex;gap:24px;flex-wrap:wrap">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Cookies</a>
+      </div>
+      <div class="payment-icons">
+        <span style="font-size:0.75rem;color:rgba(248,245,240,0.4);margin-right:4px;">We accept:</span>
+        <span class="pay-icon">VISA</span>
+        <span class="pay-icon">MC</span>
+        <span class="pay-icon">UPI</span>
+        <span class="pay-icon">PayTM</span>
+        <span class="pay-icon">GPay</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button class="cart-close-btn" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty">
+        <div class="cart-empty-icon">🛍</div>
+        <strong>Your cart is empty</strong>
+        <span>Add some beautiful pieces to get started.</span>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-total">
+        <span>Total</span>
+        <strong id="cartTotal">₹0</strong>
+      </div>
+      <a href="#" class="checkout-btn">Proceed to Checkout →</a>
+    </div>
+  </div>
+
+  <!-- Product Modal -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal" id="modal">
+      <button class="modal-close" onclick="closeModalBtn()">✕</button>
+      <div class="modal-img"><img id="modalImg" src="" alt="" /></div>
+      <div class="modal-body">
+        <div class="modal-tag" id="modalTag"></div>
+        <div class="modal-name" id="modalName"></div>
+        <div class="modal-price" id="modalPrice"></div>
+        <div class="modal-desc" id="modalDesc"></div>
+        <div class="modal-size-label">Select Size</div>
+        <div class="modal-sizes">
+          <button class="size-btn" onclick="selectSize(this)">XS</button>
+          <button class="size-btn active" onclick="selectSize(this)">S</button>
+          <button class="size-btn" onclick="selectSize(this)">M</button>
+          <button class="size-btn" onclick="selectSize(this)">L</button>
+          <button class="size-btn" onclick="selectSize(this)">XL</button>
+        </div>
+        <button class="modal-add" onclick="addToCartFromModal()">Add to Cart — <span id="modalAddPrice"></span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to top -->
+  <button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+
+  <script>
+    // ── DATA ──────────────────────────────────────────────────────
+    const products = [
+      {
+        id: 1, brand: 'Aurelia', name: 'Linen Bloom Sundress',
+        price: 3499, oldPrice: 4999, tag: 'sale',
+        stars: 4.8, reviews: 124,
+        colors: ['#C8847A','#8FAF8F','#F8F5F0'],
+        image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iODAwIiB2aWV3Qm94PSIwIDAgNjAwIDgwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0M4ODQ3QSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNFOEM4QzQiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iODAwIiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NCUiIGZvbnQtc2l6ZT0iMTUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiPvCfkZc8L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2OCUiIGZvbnQtc2l6ZT0iNTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmaWxsPSJ3aGl0ZSIgZm9udC13ZWlnaHQ9ImJvbGQiIG9wYWNpdHk9IjAuOSI+TGluZW4gU3VuZHJlc3M8L3RleHQ+Cjwvc3ZnPg==',
+        desc: 'Lightweight 100% linen sundress with floral embroidery. Perfect for warm days. Available in three earth-toned colorways.'
+      },
+      {
+        id: 2, brand: 'MODA Co.', name: 'Structured Blazer',
+        price: 5299, oldPrice: null, tag: 'new',
+        stars: 4.9, reviews: 87,
+        colors: ['#1A1A1A','#C4A35A','#6B6B6B'],
+        image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iODAwIiB2aWV3Qm94PSIwIDAgNjAwIDgwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzJBMkEzQSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM0QTRBNUEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iODAwIiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NCUiIGZvbnQtc2l6ZT0iMTUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiPvCfp6U8L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2OCUiIGZvbnQtc2l6ZT0iNTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmaWxsPSJ3aGl0ZSIgZm9udC13ZWlnaHQ9ImJvbGQiIG9wYWNpdHk9IjAuOSI+U3RydWN0dXJlZCBCbGF6ZXI8L3RleHQ+Cjwvc3ZnPg==',
+        desc: 'Sharp, tailored single-breasted blazer in a wool-blend fabric. A power piece that transitions from desk to dinner effortlessly.'
+      },
+      {
+        id: 3, brand: 'Sands', name: 'Washed Cotton Overshirt',
+        price: 2299, oldPrice: null, tag: null,
+        stars: 4.6, reviews: 210,
+        colors: ['#6B6B6B','#8FAF8F','#C4A35A'],
+        image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iODAwIiB2aWV3Qm94PSIwIDAgNjAwIDgwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzhGQUY4RiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNBRUNGQUUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iODAwIiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NCUiIGZvbnQtc2l6ZT0iMTUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiPvCfkZU8L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2OCUiIGZvbnQtc2l6ZT0iNTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmaWxsPSJ3aGl0ZSIgZm9udC13ZWlnaHQ9ImJvbGQiIG9wYWNpdHk9IjAuOSI+Q290dG9uIE92ZXJzaGlydDwvdGV4dD4KPC9zdmc+',
+        desc: 'Relaxed garment-dyed overshirt in enzyme-washed cotton. Worn open as a layer or buttoned up as a standalone.'
+      },
+      {
+        id: 4, brand: 'The Fine Edit', name: 'Silk Slip Skirt',
+        price: 4199, oldPrice: 5800, tag: 'sale',
+        stars: 4.7, reviews: 63,
+        colors: ['#C8847A','#F8F5F0','#1A1A1A'],
+        image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iODAwIiB2aWV3Qm94PSIwIDAgNjAwIDgwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0M0QTM1QSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNENEMwOEEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iODAwIiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NCUiIGZvbnQtc2l6ZT0iMTUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiPuKcqDwvdGV4dD4KICA8dGV4dCB4PSI1MCUiIHk9IjY4JSIgZm9udC1zaXplPSI1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZpbGw9IndoaXRlIiBmb250LXdlaWdodD0iYm9sZCIgb3BhY2l0eT0iMC45Ij5TaWxrIFNsaXAgU2tpcnQ8L3RleHQ+Cjwvc3ZnPg==',
+        desc: 'Bias-cut silk slip skirt with delicate lace trim at the hem. Effortlessly elegant, day or evening.'
+      }
+    ];
+
+    const trendingItems = [
+      { name: 'Cargo Pants', price: '₹2,799', image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNDAwIDQwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzZCNUEzQSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM4QjdBNUEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NCUiIGZvbnQtc2l6ZT0iMTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiPvCfkZY8L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2OCUiIGZvbnQtc2l6ZT0iMzMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmaWxsPSJ3aGl0ZSIgZm9udC13ZWlnaHQ9ImJvbGQiIG9wYWNpdHk9IjAuOSI+Q2FyZ28gUGFudHM8L3RleHQ+Cjwvc3ZnPg==' },
+      { name: 'Mesh Flats', price: '₹1,899', image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNDAwIDQwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0M4ODQ3QSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNFOEE4OUUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NCUiIGZvbnQtc2l6ZT0iMTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiPvCfkaE8L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2OCUiIGZvbnQtc2l6ZT0iMzMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmaWxsPSJ3aGl0ZSIgZm9udC13ZWlnaHQ9ImJvbGQiIG9wYWNpdHk9IjAuOSI+TWVzaCBGbGF0czwvdGV4dD4KPC9zdmc+' },
+      { name: 'Linen Shorts', price: '₹1,499', image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNDAwIDQwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzhGQUY4RiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNBRUNGQUUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NCUiIGZvbnQtc2l6ZT0iMTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiPvCfqbM8L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2OCUiIGZvbnQtc2l6ZT0iMzMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmaWxsPSJ3aGl0ZSIgZm9udC13ZWlnaHQ9ImJvbGQiIG9wYWNpdHk9IjAuOSI+TGluZW4gU2hvcnRzPC90ZXh0Pgo8L3N2Zz4=' },
+      { name: 'Canvas Tote', price: '₹999', image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNDAwIDQwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0M0QTM1QSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNENEIzNkEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NCUiIGZvbnQtc2l6ZT0iMTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiPvCfkZw8L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2OCUiIGZvbnQtc2l6ZT0iMzMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmaWxsPSJ3aGl0ZSIgZm9udC13ZWlnaHQ9ImJvbGQiIG9wYWNpdHk9IjAuOSI+Q2FudmFzIFRvdGU8L3RleHQ+Cjwvc3ZnPg==' },
+      { name: 'Ribbed Crop Top', price: '₹1,199', image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNDAwIDQwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0Q0OTk4RSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNFNEI5QUUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NCUiIGZvbnQtc2l6ZT0iMTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiPvCfkZo8L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2OCUiIGZvbnQtc2l6ZT0iMzMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmaWxsPSJ3aGl0ZSIgZm9udC13ZWlnaHQ9ImJvbGQiIG9wYWNpdHk9IjAuOSI+UmliYmVkIENyb3AgVG9wPC90ZXh0Pgo8L3N2Zz4=' },
+      { name: 'Satin Scrunchie Set', price: '₹499', image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNDAwIDQwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzlCQUZDOCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNCQkNGRTgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NCUiIGZvbnQtc2l6ZT0iMTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiPvCfkp08L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2OCUiIGZvbnQtc2l6ZT0iMzMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmaWxsPSJ3aGl0ZSIgZm9udC13ZWlnaHQ9ImJvbGQiIG9wYWNpdHk9IjAuOSI+U2NydW5jaGllIFNldDwvdGV4dD4KPC9zdmc+' },
+      { name: 'Bucket Hat', price: '₹799', image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNDAwIDQwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzZCNkIzQSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM4QjhCNUEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NCUiIGZvbnQtc2l6ZT0iMTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiPvCfp6I8L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2OCUiIGZvbnQtc2l6ZT0iMzMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmaWxsPSJ3aGl0ZSIgZm9udC13ZWlnaHQ9ImJvbGQiIG9wYWNpdHk9IjAuOSI+QnVja2V0IEhhdDwvdGV4dD4KPC9zdmc+' },
+      { name: 'Wide Leg Trousers', price: '₹3,199', image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNDAwIDQwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzVBM0E2QiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM3QTVBOEIiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NCUiIGZvbnQtc2l6ZT0iMTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiPvCfkZc8L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2OCUiIGZvbnQtc2l6ZT0iMzMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmaWxsPSJ3aGl0ZSIgZm9udC13ZWlnaHQ9ImJvbGQiIG9wYWNpdHk9IjAuOSI+V2lkZSBMZWcgVHJvdXNlcnM8L3RleHQ+Cjwvc3ZnPg==' },
+    ];
+
+    // ── CART STATE ────────────────────────────────────────────────
+    let cart = [];
+    let currentProduct = null;
+
+    // ── RENDER PRODUCTS ───────────────────────────────────────────
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML = products.map(p => {
+        const tagHtml = p.tag ? `<span class="product-tag ${p.tag}">${p.tag === 'new' ? 'New' : p.tag === 'sale' ? 'Sale' : ''}</span>` : '';
+        const oldPriceHtml = p.oldPrice ? `<span class="product-price-old">₹${p.oldPrice.toLocaleString('en-IN')}</span>` : '';
+        const stars = '★'.repeat(Math.floor(p.stars)) + (p.stars % 1 ? '½' : '');
+        const swatches = p.colors.map((c,i) => `<div class="swatch ${i===0?'active':''}" style="background:${c}" onclick="event.stopPropagation()"></div>`).join('');
+        return `
+          <div class="product-card" onclick="openModal(${p.id})">
+            <div class="product-img-wrap">
+              ${tagHtml}
+              <img src="${p.image}" alt="${p.name}" loading="lazy" />
+              <div class="product-overlay">
+                <div class="overlay-btn" onclick="event.stopPropagation();addToCart(${p.id})">Quick Add</div>
+                <div class="overlay-btn wish" onclick="event.stopPropagation()">♡</div>
+              </div>
+            </div>
+            <div class="product-info">
+              <div class="product-brand">${p.brand}</div>
+              <div class="product-name">${p.name}</div>
+              <div class="product-price-row">
+                <span class="product-price">₹${p.price.toLocaleString('en-IN')}</span>
+                ${oldPriceHtml}
+              </div>
+              <div class="product-stars">${stars} <span>(${p.reviews})</span></div>
+              <div class="product-swatches">${swatches}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTrending() {
+      const track = document.getElementById('trendingTrack');
+      track.innerHTML = trendingItems.map(t => `
+        <div class="trend-card">
+          <div class="trend-img"><img src="${t.image}" alt="${t.name}" loading="lazy" /></div>
+          <div class="trend-info">
+            <div class="trend-name">${t.name}</div>
+            <div class="trend-price">${t.price}</div>
+          </div>
+        </div>
+      `).join('');
+      enableDragScroll(track);
+    }
+
+    // ── DRAG SCROLL ───────────────────────────────────────────────
+    function enableDragScroll(el) {
+      let isDown = false, startX, scrollLeft;
+      el.addEventListener('mousedown', e => { isDown = true; startX = e.pageX - el.offsetLeft; scrollLeft = el.scrollLeft; el.classList.add('active'); });
+      el.addEventListener('mouseleave', () => isDown = false);
+      el.addEventListener('mouseup', () => isDown = false);
+      el.addEventListener('mousemove', e => {
+        if (!isDown) return;
+        e.preventDefault();
+        el.scrollLeft = scrollLeft - (e.pageX - el.offsetLeft - startX);
+      });
+    }
+
+    // ── MODAL ─────────────────────────────────────────────────────
+    function openModal(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      currentProduct = p;
+      document.getElementById('modalImg').src = p.image;
+      document.getElementById('modalImg').alt = p.name;
+      document.getElementById('modalTag').textContent = p.brand;
+      document.getElementById('modalName').textContent = p.name;
+      const priceStr = `₹${p.price.toLocaleString('en-IN')}`;
+      document.getElementById('modalPrice').innerHTML = priceStr + (p.oldPrice ? `<span class="old">₹${p.oldPrice.toLocaleString('en-IN')}</span>` : '');
+      document.getElementById('modalDesc').textContent = p.desc;
+      document.getElementById('modalAddPrice').textContent = priceStr;
+      document.getElementById('modalOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(e) { if (e.target === document.getElementById('modalOverlay')) closeModalBtn(); }
+    function closeModalBtn() {
+      document.getElementById('modalOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function selectSize(btn) {
+      document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    // ── CART ──────────────────────────────────────────────────────
+    function addToCart(id, fromModal = false) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      const size = fromModal ? (document.querySelector('.size-btn.active')?.textContent || 'M') : 'M';
+      const existing = cart.find(i => i.id === id && i.size === size);
+      if (existing) existing.qty++;
+      else cart.push({ ...p, size, qty: 1 });
+      updateCart();
+      openCart();
+      if (fromModal) closeModalBtn();
+    }
+    function addToCartFromModal() { if (currentProduct) addToCart(currentProduct.id, true); }
+    function removeFromCart(id, size) {
+      cart = cart.filter(i => !(i.id === id && i.size === size));
+      updateCart();
+    }
+    function updateCart() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById('cartCount').textContent = count;
+      const itemsEl = document.getElementById('cartItems');
+      const footerEl = document.getElementById('cartFooter');
+      if (cart.length === 0) {
+        itemsEl.innerHTML = `<div class="cart-empty"><div class="cart-empty-icon">🛍</div><strong>Your cart is empty</strong><span>Add some beautiful pieces to get started.</span></div>`;
+        footerEl.style.display = 'none';
+      } else {
+        itemsEl.innerHTML = cart.map(i => `
+          <div class="cart-item">
+            <img class="cart-item-img" src="${i.image}" alt="${i.name}" />
+            <div class="cart-item-info">
+              <div class="cart-item-name">${i.name}</div>
+              <div class="cart-item-size">Size: ${i.size} · Qty: ${i.qty}</div>
+              <div class="cart-item-price">₹${(i.price * i.qty).toLocaleString('en-IN')}</div>
+            </div>
+            <span class="cart-remove" onclick="removeFromCart(${i.id},'${i.size}')">×</span>
+          </div>
+        `).join('');
+        document.getElementById('cartTotal').textContent = '₹' + total.toLocaleString('en-IN');
+        footerEl.style.display = 'block';
+      }
+    }
+    function openCart() {
+      document.getElementById('cartDrawer').classList.add('open');
+      document.getElementById('cartOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeCart() {
+      document.getElementById('cartDrawer').classList.remove('open');
+      document.getElementById('cartOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('cartBtn').addEventListener('click', openCart);
+
+    // ── PROMO CODE ────────────────────────────────────────────────
+    function copyCode(btn) {
+      navigator.clipboard.writeText('SUMMER40').then(() => {
+        const orig = btn.textContent;
+        btn.textContent = 'Copied! ✓';
+        setTimeout(() => btn.textContent = orig, 2000);
+      });
+    }
+
+    // ── NEWSLETTER ────────────────────────────────────────────────
+    function subscribeEmail() {
+      const input = document.getElementById('emailInput');
+      if (!input.value || !input.value.includes('@')) {
+        input.style.borderLeft = '3px solid var(--rose)';
+        return;
+      }
+      input.value = '';
+      input.placeholder = '🎉 You\'re subscribed! Check your inbox.';
+      input.style.borderLeft = '3px solid var(--sage)';
+    }
+
+    // ── BACK TO TOP ───────────────────────────────────────────────
+    window.addEventListener('scroll', () => {
+      const btn = document.getElementById('backTop');
+      if (window.scrollY > 400) btn.classList.add('show');
+      else btn.classList.remove('show');
+    });
+
+    // ── SEARCH ────────────────────────────────────────────────────
+    document.getElementById('searchInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter' && e.target.value.trim()) {
+        const q = e.target.value.toLowerCase();
+        document.querySelectorAll('.product-card').forEach(card => {
+          const name = card.querySelector('.product-name')?.textContent.toLowerCase() || '';
+          const brand = card.querySelector('.product-brand')?.textContent.toLowerCase() || '';
+          card.style.opacity = (name.includes(q) || brand.includes(q)) ? '1' : '0.3';
+        });
+        document.getElementById('featured').scrollIntoView({ behavior: 'smooth' });
+      }
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.product-card').forEach(c => c.style.opacity = '1');
+        e.target.value = '';
+      }
+    });
+
+    // ── INIT ─────────────────────────────────────────────────────
+    renderProducts();
+    renderTrending();
+  </script>
+</body>
+</html>
